@@ -22,11 +22,16 @@ export function useCommentsQuery(refId: string) {
       persist: false,
     },
     enabled: !!refId,
-    getNextPageParam: (lastPage) =>
-      lastPage.pagination.hasNextPage
+    getNextPageParam: (lastPage) => {
+      if (!lastPage?.pagination) return
+      return lastPage.pagination.hasNextPage
         ? lastPage.pagination.currentPage + 1
-        : undefined,
-    getPreviousPageParam: (firstPage) => firstPage.pagination.currentPage - 1,
+        : undefined
+    },
+    getPreviousPageParam: (firstPage) => {
+      if (!firstPage?.pagination) return
+      return firstPage.pagination.currentPage - 1
+    },
     initialPageParam: 1 as number | undefined,
   })
 
