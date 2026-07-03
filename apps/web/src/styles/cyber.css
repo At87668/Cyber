@@ -247,6 +247,32 @@ html.cyber-dark.noise body::before {
   100% { clip-path: inset(50% 0 30% 0); }
 }
 
+/* Mobile: reduce glitch offset to prevent overflow */
+@media (max-width: 768px) {
+  .cyber-glitch {
+    letter-spacing: 2px;
+    padding: 0.05em 0.15em;
+  }
+
+  .cyber-glitch::before {
+    left: 1px;
+    text-shadow: -1px 0 var(--cyber-red);
+  }
+
+  .cyber-glitch::after {
+    left: -1px;
+    text-shadow: -1px 0 var(--cyber-cyan);
+  }
+
+  @keyframes cyber-text-shudder {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-0.5px, 0.5px); }
+    40% { transform: translate(-0.5px, -0.5px); }
+    60% { transform: translate(0.5px, 0.5px); }
+    80% { transform: translate(0.5px, -0.5px); }
+  }
+}
+
 /* -------------------------------------------------------------------
  * 6. Status bar / terminal chips
  * ------------------------------------------------------------------- */

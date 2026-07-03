@@ -88,7 +88,7 @@ export const CommentProvider: FC<{
     const map: Record<string, ReaderModel> = {}
     for (const page of data.pages) {
       for (const comment of page.data) {
-        const {reader} = (comment as any)
+        const { reader } = comment as any
         if (reader && reader.id) {
           map[reader.id] = reader
         }
@@ -100,7 +100,13 @@ export const CommentProvider: FC<{
   if (isLoading) {
     return <CommentSkeleton />
   }
-  if (!data || data.pages.length === 0 || data.pages[0].data.length === 0)
+  if (
+    !data ||
+    !data.pages ||
+    data.pages.length === 0 ||
+    !data.pages[0] ||
+    data.pages[0].data.length === 0
+  )
     return (
       <div className="center flex min-h-[400px]">
         <NotSupport text={t('no_comments_yet')} />
