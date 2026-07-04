@@ -1,8 +1,13 @@
-import { useTranslation,useViewingOriginal  } from '~/atoms/translation'
+'use client'
+
+import { useTranslation, useViewingOriginal } from '~/atoms/translation'
 import { useCurrentNoteDataSelector } from '~/providers/note/CurrentNoteDataProvider'
 
 import { NoteLexicalRenderer } from './NoteLexicalRenderer'
-import { NoteMarkdownRenderer,NoteTranslationMarkdownRenderer  } from './NoteMarkdownRenderer'
+import {
+  NoteMarkdownRenderer,
+  NoteTranslationMarkdownRenderer,
+} from './NoteMarkdownRenderer'
 
 export function NoteContent({ contentFormat }: { contentFormat?: string }) {
   const viewingOriginal = useViewingOriginal()

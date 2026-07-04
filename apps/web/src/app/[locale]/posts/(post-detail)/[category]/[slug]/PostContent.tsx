@@ -1,8 +1,13 @@
+'use client'
+
 import { useTranslation, useViewingOriginal } from '~/atoms/translation'
 import { useCurrentPostDataSelector } from '~/providers/post/CurrentPostDataProvider'
 
 import { PostLexicalRenderer } from './PostLexicalRenderer'
-import { PostMarkdownRenderer,PostTranslationMarkdownRenderer  } from './PostMarkdownRenderer'
+import {
+  PostMarkdownRenderer,
+  PostTranslationMarkdownRenderer,
+} from './PostMarkdownRenderer'
 
 export function PostContent({ contentFormat }: { contentFormat?: string }) {
   const viewingOriginal = useViewingOriginal()
