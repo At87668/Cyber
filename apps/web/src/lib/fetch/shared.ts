@@ -190,8 +190,12 @@ export const createApiClient = (
         }
       }
 
-      // v3 non-paginated: { data: T } → return T directly
+      // v3 non-paginated: { data: T, meta? } → keep meta for
+      // translation/interaction consumers (home page recent posts, etc.)
       if ('data' in res && !Array.isArray(res.data)) {
+        if (res.meta) {
+          return { ...res.data, meta: res.meta }
+        }
         return res.data
       }
 
