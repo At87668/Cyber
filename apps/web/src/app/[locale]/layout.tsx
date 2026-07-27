@@ -213,39 +213,39 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <>
-      <AppFeatureProvider tmdb={!!process.env.TMDB_API_KEY}>
-        <HydrateuserAuthProvider isLogged={userAuth} />
-        <html lang={locale} className="noise themed" suppressHydrationWarning>
-          <head>
-            <PublicEnvScript />
-            <Global />
-            <SayHi />
-            <HydrationEndDetector />
-            {themeConfig?.config?.color && (
-              <AccentColorStyleInjector color={themeConfig.config.color} />
-            )}
-            {themeConfig?.config?.site?.faviconDark && (
-              <link
-                rel="shortcut icon"
-                href={themeConfig.config.site.faviconDark}
-                type="image/x-icon"
-                media="(prefers-color-scheme: dark)"
-              />
-            )}
-            {themeConfig?.config?.site?.favicon && (
-              <link
-                rel="shortcut icon"
-                href={themeConfig.config.site.favicon}
-                type="image/x-icon"
-                media="(prefers-color-scheme: light)"
-              />
-            )}
-            <ScriptInjectProvider />
-          </head>
-          <body
-            suppressHydrationWarning
-            className={`${sansFont.variable} ${serifFont.variable} m-0 h-full p-0 font-sans`}
-          >
+      <html lang={locale} className="noise themed" suppressHydrationWarning>
+        <head>
+          <PublicEnvScript />
+          <Global />
+          <SayHi />
+          <HydrationEndDetector />
+          {themeConfig?.config?.color && (
+            <AccentColorStyleInjector color={themeConfig.config.color} />
+          )}
+          {themeConfig?.config?.site?.faviconDark && (
+            <link
+              rel="shortcut icon"
+              href={themeConfig.config.site.faviconDark}
+              type="image/x-icon"
+              media="(prefers-color-scheme: dark)"
+            />
+          )}
+          {themeConfig?.config?.site?.favicon && (
+            <link
+              rel="shortcut icon"
+              href={themeConfig.config.site.favicon}
+              type="image/x-icon"
+              media="(prefers-color-scheme: light)"
+            />
+          )}
+          <ScriptInjectProvider />
+        </head>
+        <body
+          suppressHydrationWarning
+          className={`${sansFont.variable} ${serifFont.variable} m-0 h-full p-0 font-sans`}
+        >
+          <AppFeatureProvider tmdb={!!process.env.TMDB_API_KEY}>
+            <HydrateuserAuthProvider isLogged={userAuth} />
             <NextIntlClientProvider messages={messages}>
               <ErrorBoundary>
                 <WebAppProviders>
@@ -263,9 +263,9 @@ export default async function LocaleLayout({ children, params }: Props) {
                 </WebAppProviders>
               </ErrorBoundary>
             </NextIntlClientProvider>
-          </body>
-        </html>
-      </AppFeatureProvider>
+          </AppFeatureProvider>
+        </body>
+      </html>
     </>
   )
 }
