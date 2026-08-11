@@ -56,3 +56,4 @@ reference/
 **/dist/
 core/
 *.log
+**/plans/**
