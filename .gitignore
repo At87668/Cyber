@@ -57,3 +57,5 @@ reference/
 core/
 *.log
 **/plans/**
+
+.*
